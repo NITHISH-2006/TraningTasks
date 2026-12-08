@@ -1,0 +1,34 @@
+﻿DAY 15 SET 2 - FEE AND DISCOUNT ENGINE
+
+Custom @FunctionalInterface DiscountRule (default describe + andThen):
+  EARLY_BIRD  -> standard discount
+  SIBLING     -> standard discount
+  SCHOLARSHIP -> standard discount
+  Asha    earlyBird=50000.00 sibling=50000.00 scholarship=50000.00
+  Rahul   earlyBird=47500.00 sibling=47500.00 scholarship=50000.00
+  Neha    earlyBird=60000.00 sibling=54000.00 scholarship=54000.00
+  Vikram  earlyBird=-950.00 sibling=-1000.00 scholarship=-1000.00
+
+Refactor: procedural legacy vs lambda + Optional calculator
+  STUDENT       LEGACY     REFACTOR MATCH   
+  Asha        50000.00     50000.00 true    
+  Rahul       45125.00     45125.00 true    
+  Neha        48600.00     48600.00 true    
+  Vikram          null        empty true    
+  invalid account via orElse(fallback) = 0.0
+
+Function.andThen vs compose - order of application (base 10000):
+  percent.andThen(flat) = 8500.00  (10% off, then 500 off)
+  percent.compose(flat) = 8550.00  (500 off, then 10% off)
+
+All four method-reference kinds:
+  static        Integer::parseInt -> 42
+  bound instance System.out::println -> printed via bound reference
+  unbound instance String::toUpperCase -> ASHA
+  constructor   ArrayList::new -> empty list size 0
+
+Optional misuse and the fix:
+  misuse: Optional as a field / parameter, or isPresent() then get()
+    isPresent+get -> EARLYBIRD ; orElse -> EARLYBIRD
+    correct: return Optional from finders, keep fields/params as plain types,
+    and consume with map/orElse/orElseThrow instead of get().

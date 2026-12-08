@@ -1,0 +1,22 @@
+DAY 16 SET 1 - ERROR SUMMARY
+valid rows=188, failed rows=12
+total settled amount=159927.50
+
+Failures per error type:
+  MALFORMED_ROW = 3
+  NEGATIVE_AMOUNT = 4
+  NON_NUMERIC = 5
+
+Failure detail:
+  PAY-0037   NON_NUMERIC     amount not numeric: 'abc'
+  PAY-0041   NEGATIVE_AMOUNT amount is negative: -250.0
+  PAY-0053   MALFORMED_ROW   expected 3 fields, found 2
+  PAY-0074   NON_NUMERIC     amount not numeric: 'abc'
+  PAY-0082   NEGATIVE_AMOUNT amount is negative: -250.0
+  PAY-0106   MALFORMED_ROW   expected 3 fields, found 2
+  PAY-0111   NON_NUMERIC     amount not numeric: 'abc'
+  PAY-0123   NEGATIVE_AMOUNT amount is negative: -250.0
+  PAY-0148   NON_NUMERIC     amount not numeric: 'abc'
+  PAY-0159   MALFORMED_ROW   expected 3 fields, found 2
+  PAY-0164   NEGATIVE_AMOUNT amount is negative: -250.0
+  PAY-0185   NON_NUMERIC     amount not numeric: 'abc'

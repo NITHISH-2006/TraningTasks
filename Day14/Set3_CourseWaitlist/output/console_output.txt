@@ -1,0 +1,59 @@
+﻿DAY 14 SET 3 - COURSE WAITLIST
+Registrations received: 11
+
+Step 1 - remove duplicate registrations with HashSet:
+  unique=9, duplicates removed=2
+
+Step 2 - PriorityQueue (seniors first, then earliest registration):
+   1. Asha    JAV-101  score= 88 senior=true  seq=1
+   2. Imran   SQL-201  score= 81 senior=true  seq=6
+   3. Priya   WEB-301  score= 99 senior=true  seq=9
+   4. Rahul   JAV-101  score= 92 senior=false seq=2
+   5. Neha    JAV-101  score= 75 senior=false seq=3
+   6. Sara    SQL-201  score= 95 senior=false seq=5
+   7. Vikram  WEB-301  score= 70 senior=false seq=8
+   8. Neha    WEB-301  score= 85 senior=false seq=10
+   9. Rohan   WEB-301  score= 60 senior=false seq=11
+
+Step 3 - final roster sorted by course, score desc, then name:
+  Rahul   JAV-101  score= 92 senior=false seq=2
+  Asha    JAV-101  score= 88 senior=true  seq=1
+  Neha    JAV-101  score= 75 senior=false seq=3
+  Sara    SQL-201  score= 95 senior=false seq=5
+  Imran   SQL-201  score= 81 senior=true  seq=6
+  Priya   WEB-301  score= 99 senior=true  seq=9
+  Neha    WEB-301  score= 85 senior=false seq=10
+  Vikram  WEB-301  score= 70 senior=false seq=8
+  Rohan   WEB-301  score= 60 senior=false seq=11
+
+Natural Comparable order (course, then learner name):
+  Asha    JAV-101  score= 88 senior=true  seq=1
+  Neha    JAV-101  score= 75 senior=false seq=3
+  Rahul   JAV-101  score= 92 senior=false seq=2
+  Imran   SQL-201  score= 81 senior=true  seq=6
+  Sara    SQL-201  score= 95 senior=false seq=5
+  Neha    WEB-301  score= 85 senior=false seq=10
+  Priya   WEB-301  score= 99 senior=true  seq=9
+  Rohan   WEB-301  score= 60 senior=false seq=11
+  Vikram  WEB-301  score= 70 senior=false seq=8
+
+Step 4 - TreeSet keeps learners ordered by score (desc, then name):
+  Priya   WEB-301  score= 99 senior=true  seq=9
+  Sara    SQL-201  score= 95 senior=false seq=5
+  Rahul   JAV-101  score= 92 senior=false seq=2
+  Asha    JAV-101  score= 88 senior=true  seq=1
+  Neha    WEB-301  score= 85 senior=false seq=10
+  Imran   SQL-201  score= 81 senior=true  seq=6
+  Neha    JAV-101  score= 75 senior=false seq=3
+  Vikram  WEB-301  score= 70 senior=false seq=8
+  Rohan   WEB-301  score= 60 senior=false seq=11
+
+Wildcard method over List<? extends Course>:
+  total seats across 3 courses = 7
+
+Step 5 - Arrays and Collections utilities:
+  Arrays.sort        -> [Asha, Imran, Neha, Priya, Rahul, Rohan, Sara, Vikram]
+  Arrays.binarySearch(Priya) -> index 3
+  Collections.reverse -> [Vikram, Sara, Rohan, Rahul, Priya, Neha, Imran, Asha]
+  Collections.unmodifiableList size -> 9
+  adding to unmodifiableList -> UnsupportedOperationException (expected)

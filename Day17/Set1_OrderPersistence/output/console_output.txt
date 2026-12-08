@@ -1,0 +1,36 @@
+﻿DAY 17 SET 1 - ORDER SERVICE PERSISTENCE (H2)
+
+CRUD via PreparedStatement + try-with-resources:
+  created order 500 -> Order[id=500, productId=5, quantity=3, status=NEW]
+  updateStatus rows = 1
+  after update -> Order[id=500, productId=5, quantity=3, status=SHIPPED]
+  list size = 4
+  delete rows = 1
+  find 500 after delete present? false
+
+View vw_order_summary -> ResultSet mapped to records:
+  ID   PRODUCT       QTY STATUS       AMOUNT
+  1    Product-01      2 PLACED        22.00
+  2    Product-02      2 SHIPPED       24.00
+  3    Product-03      2 PLACED        26.00
+
+SQL injection: concatenated Statement vs PreparedStatement
+  input = ' OR '1'='1
+  Statement (concatenated) returned 3 rows  <-- injection succeeded
+  PreparedStatement (bound)  returned 0 rows  <-- injection blocked
+
+Stored procedure call + rollback on insufficient stock:
+  procedure rejected order: insufficient stock: available 5, requested 50; SQL statement:
+ ? = call SP_PLACE_ORDER(?, ?, ?)  [0-224]
+  rolled back -> stock 999 = 5, order 9001 exists = false
+
+Concurrent placement with ExecutorService (virtual-thread-per-task):
+  placed 20/20 orders concurrently
+  each task opens its OWN connection: a JDBC Connection is not thread-safe,
+  and setAutoCommit/commit/rollback state is per-connection, so sharing one would
+  mix transactions across threads. A pool would hand one connection to each task.
+
+Final state:
+  total orders   = 23
+  view rows      = 23
+  product 20 stock remaining = 98

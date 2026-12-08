@@ -1,0 +1,47 @@
+﻿DAY 13 SET 2 - INVOICE TEXT FORMATTER
+
+Building 1000 line items:
+APPROACH            TIME (ms)     LENGTH
+concatenation           7.301      19487
+StringBuilder           0.722      19487
+StringBuffer            0.719      19487
+
+[static initialiser] Invoice number counter primed at 1000
+
+Aligned columns via String.format:
+DESCRIPTION                 QTY         UNIT         LINE
+----------------------------------------------------------
+Mechanical Keyboard           1      2499.00      2499.00
+USB-C Cable                   3       349.50      1048.50
+Mouse Pad                     2       199.00       398.00
+----------------------------------------------------------
+Subtotal                                           3945.50
+Tax @ 18%                                           710.19
+TOTAL (Rs.)                                        4655.69
+
+Text block template:
+============================================
+ TAX INVOICE - CORPORATE
+ Customer : Acme Pvt Ltd
+ PO Ref   : PO-7788
+ Items    : 2
+ TOTAL    : Rs.109,722.30
+============================================
+
+toString() is what logging frameworks call by default:
+  log.info("... {}", invoice) -> Invoice#1000[RETAIL] customer=Asha Menon lines=3 total=Rs.4655.69
+  log.info("... {}", invoice) -> Invoice#1001[CORPORATE] customer=Acme Pvt Ltd lines=2 total=Rs.109722.30
+  line -> Mechanical Keyboard x1 @ Rs.2499.00 = Rs.2499.00
+  line -> USB-C Cable x3 @ Rs.349.50 = Rs.1048.50
+  line -> Mouse Pad x2 @ Rs.199.00 = Rs.398.00
+
+instanceof pattern matching picks the format:
+  RETAIL format: Asha Menon | 3 items | Rs.4,655.69
+  CORPORATE format: Acme Pvt Ltd | PO PO-7788 | Rs.109,722.30
+
+static and final usage:
+  static counter -> invoice numbers 1000 and 1001
+  static initialiser block primed the counter once at class load.
+  final TAX_RATE = 0.18 cannot be reassigned.
+  final method Invoice.number() cannot be overridden by a subclass.
+  final class CurrencyFormatter cannot be extended.

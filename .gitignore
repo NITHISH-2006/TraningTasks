@@ -8,6 +8,10 @@ target/
 build/
 .gradle/
 
+# Embedded H2 runtime databases (regenerated on run)
+*.mv.db
+*.trace.db
+
 # IDE / editor
 .idea/
 *.iml

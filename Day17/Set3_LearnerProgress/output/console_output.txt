@@ -1,0 +1,36 @@
+﻿DAY 17 SET 3 - LEARNER PROGRESS SERVICE (H2)
+
+1) CRUD via PreparedStatement (connection from factory):
+   created -> Learner[id=5000, name=Test Learner, course=Java, completedLessons=10, totalLessons=100]
+   updated -> Learner[id=5000, name=Test Learner, course=Java, completedLessons=20, totalLessons=100]
+   total learners = 501
+   delete rows = 1
+   find 5000 after delete present? false
+
+2) View vw_learner_progress mapped to records:
+   ID   NAME           COURSE    DONE TOTAL  PERCENT
+   1    Learner-001    SQL          1   100    1.00%
+   2    Learner-002    Spring       2   100    2.00%
+   3    Learner-003    Testing      3   100    3.00%
+   4    Learner-004    Java         4   100    4.00%
+   5    Learner-005    SQL          5   100    5.00%
+
+   batch update of 500 progress rows:
+     executeUpdate per row  -> 500 rows in 70 ms
+     addBatch/executeBatch -> 500 rows in 47 ms
+     batching groups statements so round-trips and transaction overhead drop.
+
+3) Callable + Future: load 50 learners concurrently:
+   loaded 50/50 learners via Callable + Future (fixed pool of 10)
+
+4) SQLException handling, timeouts and retries:
+  attempt 1 failed: transient: connection reset (retrying)
+  attempt 2 failed: transient: connection reset (retrying)
+   retry succeeded on attempt 3, count=500
+  attempt 1 failed: permanent failure (retrying)
+  attempt 2 failed: permanent failure (retrying)
+   gave up: operation failed after 2 attempts (cause SQLException)
+   message leaks connection string? false
+   row lock wait timed out after ~510 ms (cause JdbcSQLTimeoutException)
+
+5) Connection pool note: see notes/dao_note.md (DTO/DAO unchanged; factory swaps to a pool).

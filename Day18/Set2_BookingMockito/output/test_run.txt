@@ -1,0 +1,65 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< com.hexaware.day18:set2-booking-mockito >---------------
+[INFO] Building set2-booking-mockito 1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 24799 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ set2-booking-mockito ---
+[INFO] Deleting D:\Documents\hexaware\Java-Segue\Solutions\Day18\Set2_BookingMockito\target
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (default) @ set2-booking-mockito ---
+[INFO] argLine set to -javaagent:C:\\Users\\NITHISH\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=D:\\Documents\\hexaware\\Java-Segue\\Solutions\\Day18\\Set2_BookingMockito\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ set2-booking-mockito ---
+[INFO] skip non existing resourceDirectory D:\Documents\hexaware\Java-Segue\Solutions\Day18\Set2_BookingMockito\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ set2-booking-mockito ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 7 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ set2-booking-mockito ---
+[INFO] skip non existing resourceDirectory D:\Documents\hexaware\Java-Segue\Solutions\Day18\Set2_BookingMockito\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ set2-booking-mockito ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ set2-booking-mockito ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running day18.set2.booking.BookingServiceTest
+WARNING: A Java agent has been loaded dynamically (C:\Users\NITHISH\.m2\repository\net\bytebuddy\byte-buddy-agent\1.14.12\byte-buddy-agent-1.14.12.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.588 s -- in day18.set2.booking.BookingServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ set2-booking-mockito ---
+[INFO] Building jar: D:\Documents\hexaware\Java-Segue\Solutions\Day18\Set2_BookingMockito\target\set2-booking-mockito-1.0.jar
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (report) @ set2-booking-mockito ---
+[INFO] Loading execution data file D:\Documents\hexaware\Java-Segue\Solutions\Day18\Set2_BookingMockito\target\jacoco.exec
+[INFO] Analyzed bundle 'set2-booking-mockito' with 5 classes
+[INFO] 
+[INFO] --- jacoco:0.8.16:check (check) @ set2-booking-mockito ---
+[INFO] Loading execution data file D:\Documents\hexaware\Java-Segue\Solutions\Day18\Set2_BookingMockito\target\jacoco.exec
+[INFO] Analyzed bundle 'set2-booking-mockito' with 5 classes
+[INFO] All coverage checks have been met.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  11.829 s
+[INFO] Finished at: 2026-12-08T09:52:48+05:30
+[INFO] ------------------------------------------------------------------------

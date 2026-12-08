@@ -1,0 +1,38 @@
+﻿DAY 13 SET 1 - CUSTOMER MASTER DE-DUPLICATION
+Incoming records: 6
+
+Handwritten Customer (equality on normalised email):
+  Customer{name='Neha Gupta', email='neha@mail.com', phone='9800001111', channel='WEB'}
+  Customer{name='Rahul Verma', email='rahul@mail.com', phone='9812345678', channel='APP'}
+  Customer{name='Asha', email='a.menon@mail.com', phone='9876543210', channel='WEB'}
+  unique=3, duplicates removed=3
+
+CustomerRecord (generated equals uses ALL components):
+  CustomerRecord[name=Rahul Verma, email=rahul@mail.com, phone=9812345678, channel=APP]
+  CustomerRecord[name=Asha, email=a.menon@mail.com, phone=9876543210, channel=WEB]
+  CustomerRecord[name=Neha Gupta, email=neha@mail.com, phone=9800001111, channel=WEB]
+  CustomerRecord[name=Asha Menon, email=a.menon@mail.com, phone=9876500000, channel=STORE]
+  unique=4, duplicates removed=2
+  Difference: the record keeps two Asha rows because name/phone/channel differ;
+  the handwritten class collapses them by email only.
+
+String cleaning:
+  trim/case : 'asha@mail.com'
+  split name: [Asha, R, Menon]
+  mask phone: ******3210
+
+String constant pool (== vs equals):
+  a == b        -> true  (same interned literal)
+  a == c        -> false  (new object on heap)
+  a.equals(c)   -> true
+  a == d        -> false  (runtime concatenation creates a new String)
+  a after toUpperCase still 'crm' (immutable); returned 'CRM'
+
+Notifier default method + static factory:
+  email -> a.menon@mail.com : [EMAIL] Your customer profile was merged
+  sms   -> ******3210 : [SMS] Your customer profile was merged
+
+Marker vs functional interface:
+  Auditable (marker) has 0 methods and only tags CustomerRecord as audit-worthy.
+  CustomerFormatter (functional) has 1 abstract method and is used as a lambda:
+  Asha <a.menon@mail.com>

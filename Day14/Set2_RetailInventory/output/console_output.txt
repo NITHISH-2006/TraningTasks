@@ -1,0 +1,61 @@
+﻿DAY 14 SET 2 - RETAIL INVENTORY MANAGER
+Inventory keyed by SKU (HashMap):
+  SKU-1002 USB-C Cable        ELECTRONICS   349.00   12
+  SKU-1001 Wireless Mouse     ELECTRONICS   799.00   45
+  SKU-1004 Cotton T-Shirt     APPAREL       499.00    8
+  SKU-1003 Basmati Rice 5kg   GROCERY       620.00   60
+  SKU-1006 Steel Bottle       HOME          299.00    3
+  SKU-1005 Table Lamp         HOME         1299.00   25
+
+Update / add / remove operations:
+  after updates, entries=6
+
+Low-stock listing (below 20):
+  SKU-1007 Bluetooth Speaker  stock=18
+
+Natural order (Comparable: category, then name):
+  SKU-1007 Bluetooth Speaker  ELECTRONICS  1999.00   18
+  SKU-1002 USB-C Cable        ELECTRONICS   349.00   42
+  SKU-1001 Wireless Mouse     ELECTRONICS   799.00   45
+  SKU-1003 Basmati Rice 5kg   GROCERY       620.00   60
+  SKU-1004 Cotton T-Shirt     APPAREL       499.00   22
+  SKU-1005 Table Lamp         HOME         1299.00   25
+
+Comparator order (category, stock desc, name):
+  SKU-1001 Wireless Mouse     ELECTRONICS   799.00   45
+  SKU-1002 USB-C Cable        ELECTRONICS   349.00   42
+  SKU-1007 Bluetooth Speaker  ELECTRONICS  1999.00   18
+  SKU-1003 Basmati Rice 5kg   GROCERY       620.00   60
+  SKU-1004 Cotton T-Shirt     APPAREL       499.00   22
+  SKU-1005 Table Lamp         HOME         1299.00   25
+
+Alternative Comparator (price high -> low):
+  SKU-1007 Bluetooth Speaker  Rs.1999.00
+  SKU-1005 Table Lamp         Rs.1299.00
+  SKU-1001 Wireless Mouse     Rs.799.00
+  SKU-1003 Basmati Rice 5kg   Rs.620.00
+  SKU-1004 Cotton T-Shirt     Rs.499.00
+  SKU-1002 USB-C Cable        Rs.349.00
+
+Recent activity (ArrayDeque keeps the last 10 movements):
+  SKU-1006    -3  removed from catalogue
+  SKU-1007   +18  stock added
+  SKU-1004   +14  stock updated
+  SKU-1002   +30  stock updated
+  SKU-1006    +3  stock added
+  SKU-1005   +25  stock added
+  SKU-1004    +8  stock added
+  SKU-1003   +60  stock added
+  SKU-1002   +12  stock added
+  SKU-1001   +45  stock added
+
+Generic Repository<T extends Identifiable>:
+  products stored = 6
+  found SKU-1003 -> Basmati Rice 5kg
+  supplier SUP-02 Global Supplies (rating 4.1)
+
+Autoboxing, Integer cache and == vs equals:
+  127 == 127        -> true  (cached -128..127)
+  200 == 200        -> false  (new objects outside the cache)
+  200.equals(200)   -> true
+  boxed == primitive-> true  (unboxed, values compared)

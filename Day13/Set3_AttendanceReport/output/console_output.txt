@@ -1,0 +1,40 @@
+﻿DAY 13 SET 3 - ATTENDANCE REPORT GENERATOR
+
+COURSE: JAV-101 - Java Foundations
+LEARNER  NAME                 CLASSES  PRESENT  ATTEND%
+-------------------------------------------------------
+L101     Asha                       2        2   100.0%
+L102     Rahul                      2        1    50.0%
+L103     Neha                       1        0     0.0%
+  Learners: L101, L102, L103
+
+COURSE: SQL-201 - MySQL Reporting
+LEARNER  NAME                 CLASSES  PRESENT  ATTEND%
+-------------------------------------------------------
+L101     Asha                       1        1   100.0%
+L103     Neha                       2        2   100.0%
+L106     Imran                      1        0     0.0%
+  Learners: L101, L103, L106
+
+Malformed lines:
+  L102|Rahul|bad-date|P  -> bad date 'bad-date'
+  L104||2024-03-02|P  -> blank learner name
+  only-three|fields|here  -> expected 4 fields, found 3
+  L105|Vikram|2024-03-02|X  -> bad status 'X'
+  L9999|BadId|2024-03-05|P  -> bad learner id 'L9999'
+
+Learner used as a HashMap key (same id merges across courses):
+  L103:Neha -> present in 2 session(s)
+  L102:Rahul -> present in 1 session(s)
+  L101:Asha -> present in 3 session(s)
+  L106:Imran -> present in 0 session(s)
+
+Immutable AttendanceRecord:
+  AttendanceRecord[learnerId=L101, learnerName=Asha, courseCode=JAV-101, date=2024-03-01, status=P]  (only accessors, no setters)
+  defensive-copy list stays 5 rows after the source was cleared (now 5).
+
+String vs StringBuilder vs StringBuffer:
+  String        : immutable, every change creates a new object.
+  StringBuilder : mutable, NOT synchronised -> fast, single-thread only.
+  StringBuffer  : mutable, synchronised -> safe to share across threads.
+  append synchronised? StringBuilder=false, StringBuffer=true

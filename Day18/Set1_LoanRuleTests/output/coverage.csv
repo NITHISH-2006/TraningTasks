@@ -1,0 +1,10 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+set1-loan-rule-tests,day18.set1.loan,LoanAssessor,0,299,0,42,0,44,0,30,0,7
+set1-loan-rule-tests,day18.set1.loan,CreditBand.Fair,0,3,0,0,0,1,0,1,0,1
+set1-loan-rule-tests,day18.set1.loan,CreditBand,0,25,0,6,0,7,0,4,0,1
+set1-loan-rule-tests,day18.set1.loan,CreditBand.Good,0,3,0,0,0,1,0,1,0,1
+set1-loan-rule-tests,day18.set1.loan,Applicant,0,27,0,0,0,1,0,1,0,1
+set1-loan-rule-tests,day18.set1.loan,CreditBand.Excellent,0,3,0,0,0,1,0,1,0,1
+set1-loan-rule-tests,day18.set1.loan,CreditBand.Poor,0,3,0,0,0,1,0,1,0,1
+set1-loan-rule-tests,day18.set1.loan,LoanDecision,0,21,0,0,0,1,0,1,0,1
+set1-loan-rule-tests,day18.set1.loan,LoanAssessor.LoanTerms,0,9,0,0,0,1,0,1,0,1

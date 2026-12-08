@@ -1,0 +1,70 @@
+﻿DAY 16 SET 3 - SALES ANALYTICS (STREAM API)
+Generated 10000 orders -> data\orders.csv
+Loaded 10000 orders
+
+Status breakdown (groupingBy + counting):
+  CANCELLED    1000
+  COMPLETED    5333
+  REFUNDED     1000
+  PENDING      2667
+Completed vs rest (partitioningBy):
+  completed=5333, other=4667
+
+Revenue by category - completed only (TreeMap = sorted):
+  Books             701517.01
+  Clothing          348470.02
+  Electronics       351039.95
+  Grocery           706177.04
+  Sports            703443.01
+
+2D grouping revenue: region -> category
+  East
+    Books           176515.97
+    Grocery         172822.00
+    Sports          174574.97
+  North
+    Books           172132.01
+    Grocery         179225.01
+    Sports          177725.98
+  South
+    Books           176424.99
+    Clothing        174899.96
+    Electronics     174506.93
+    Grocery         176687.00
+    Sports          175754.05
+  West
+    Books           176444.04
+    Clothing        173570.06
+    Electronics     176533.02
+    Grocery         177443.03
+    Sports          175388.01
+
+Top 5 products by revenue (groupingBy + summingDouble + sorted + limit):
+  1. Tea               179225.01
+  2. Bat               177725.98
+  3. Coffee            177443.03
+  4. Oil               176687.00
+  5. Headphones        176533.02
+
+Average order value per region (averagingDouble):
+  East         523.91
+  North        529.08
+  South        526.86
+  West         527.84
+
+Custom Collector.of summary (single pass: count/sum/min/max):
+  completed count=5333 sum=2810647.03 avg=527.03 min=51.99 max=1004.94
+  per category:
+    Books        n=1333  avg=    526.27 min=   51.99 max=   1001.94
+    Clothing     n=666   avg=    523.23 min=   52.00 max=    996.95
+    Electronics  n=667   avg=    526.30 min=   55.00 max=    999.95
+    Grocery      n=1334  avg=    529.37 min=   54.99 max=   1004.94
+    Sports       n=1333  avg=    527.71 min=   53.00 max=   1002.95
+
+Single traversal via Collectors.teeing (count + sum at once):
+  count=5333, revenue=2810647.03
+
+Why forEach with a shared mutable list is unsafe under parallelStream:
+  unsafe size=8971 (expected 10000, lost=1029)
+  safe   size=10000 (collect keeps every element)
+  ArrayList.add is not thread-safe: use collect / concurrent collectors, never shared mutation in forEach.

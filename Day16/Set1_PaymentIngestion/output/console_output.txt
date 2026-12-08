@@ -1,0 +1,35 @@
+﻿DAY 16 SET 1 - PAYMENT FILE INGESTION
+Generated 200 rows -> data\settlements.csv
+
+Reading with try-with-resources (closing order shown at the end):
+  [close] AuditWriter closed first (declared last in try-with-resources)
+  [close] LineSource (BufferedReader) closed second
+
+Rows read=200, valid=188, failed=12
+
+Failures per error type (groupingBy + counting):
+  MALFORMED_ROW   3
+  NEGATIVE_AMOUNT 4
+  NON_NUMERIC     5
+
+Valid amount per payment mode (groupingBy + summingDouble):
+  NETBANKING      32757.50
+  WALLET          31172.50
+  COD             31420.00
+  UPI             33262.50
+  CARD            31315.00
+  TOTAL          159927.50
+
+Exception hierarchy and catch order:
+  PaymentException <- ValidationException <- InvalidAmountException
+  PaymentException <- ReconciliationException
+  settlement total reconciled (no mismatch)
+  ReconciliationException caught: forced mismatch mismatch: expected 159927.5 but was 159927.51
+
+Two anti-patterns removed from the supplied snippet:
+  swallowed + broad catch returned -> 0.0
+  fixed version wraps the cause -> amount not numeric: 'not-a-number' (cause=NumberFormatException)
+
+Wrote error summary -> output\error_summary.txt
+Wrote audit log     -> output\audit.log
+Closing order proves try-with-resources closes in reverse declaration order.

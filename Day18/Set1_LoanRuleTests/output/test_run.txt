@@ -1,0 +1,60 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< com.hexaware.day18:set1-loan-rule-tests >---------------
+[INFO] Building set1-loan-rule-tests 1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 24799 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ set1-loan-rule-tests ---
+[INFO] Deleting D:\Documents\hexaware\Java-Segue\Solutions\Day18\Set1_LoanRuleTests\target
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (default) @ set1-loan-rule-tests ---
+[INFO] argLine set to -javaagent:C:\\Users\\NITHISH\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=D:\\Documents\\hexaware\\Java-Segue\\Solutions\\Day18\\Set1_LoanRuleTests\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ set1-loan-rule-tests ---
+[INFO] skip non existing resourceDirectory D:\Documents\hexaware\Java-Segue\Solutions\Day18\Set1_LoanRuleTests\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ set1-loan-rule-tests ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 4 source files with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ set1-loan-rule-tests ---
+[INFO] skip non existing resourceDirectory D:\Documents\hexaware\Java-Segue\Solutions\Day18\Set1_LoanRuleTests\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ set1-loan-rule-tests ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ set1-loan-rule-tests ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running day18.set1.loan.LoanAssessorTest
+[WARNING] Tests run: 23, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.420 s -- in day18.set1.loan.LoanAssessorTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[WARNING] Tests run: 23, Failures: 0, Errors: 0, Skipped: 1
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ set1-loan-rule-tests ---
+[INFO] Building jar: D:\Documents\hexaware\Java-Segue\Solutions\Day18\Set1_LoanRuleTests\target\set1-loan-rule-tests-1.0.jar
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (report) @ set1-loan-rule-tests ---
+[INFO] Loading execution data file D:\Documents\hexaware\Java-Segue\Solutions\Day18\Set1_LoanRuleTests\target\jacoco.exec
+[INFO] Analyzed bundle 'set1-loan-rule-tests' with 9 classes
+[INFO] 
+[INFO] --- jacoco:0.8.16:check (check) @ set1-loan-rule-tests ---
+[INFO] Loading execution data file D:\Documents\hexaware\Java-Segue\Solutions\Day18\Set1_LoanRuleTests\target\jacoco.exec
+[INFO] Analyzed bundle 'set1-loan-rule-tests' with 9 classes
+[INFO] All coverage checks have been met.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.052 s
+[INFO] Finished at: 2026-12-08T09:50:10+05:30
+[INFO] ------------------------------------------------------------------------

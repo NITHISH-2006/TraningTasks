@@ -1,0 +1,20 @@
+﻿DAY 12 SET 3 - HOSPITAL BILLING MODEL
+One polymorphic loop over Visit[]; overloaded calculateBill(double taxRate)
+VISIT     PATIENT   TYPE         DETAIL                   BILL      BILL+5%
+--------------------------------------------------------------------------------
+VIS-1001  Asha      OUTPATIENT   Outpatient + medicines       820.00       861.00
+VIS-1002  Rahul     INPATIENT    Inpatient stay of 4 day(s)     18800.00     19740.00
+VIS-1003  Neha      EMERGENCY    Emergency care with 25% surcharge      5625.00      5906.25
+VIS-1004  Vikram    OUTPATIENT   Outpatient + medicines      1240.00      1302.00
+VIS-1005  Sara      INPATIENT    Inpatient stay of 3 day(s)     12900.00     13545.00
+Total billed                                            39385.00
+
+Department-wise monthly revenue (2D array, months Jan-Jun)
+DEPARTMENT            TOTAL
+Cardiology        342000.00
+Orthopaedics      211000.00
+General           152000.00
+ALL               705000.00
+
+Composition: Patient and Doctor are HAS-A parts of Visit,
+not subclasses - a patient is not a kind of visit.

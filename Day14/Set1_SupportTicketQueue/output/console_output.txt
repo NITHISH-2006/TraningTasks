@@ -1,0 +1,97 @@
+﻿DAY 14 SET 1 - SUPPORT TICKET QUEUE
+Raw test data (30 tickets):
+  T-001    alice   LOW       TECHNICAL 03-01 09:00
+  T-002    bob     MEDIUM    BILLING   03-01 10:00
+  T-003    carol   HIGH      TECHNICAL 03-01 11:00
+  T-004    david   CRITICAL  DELIVERY  03-01 12:00
+  T-005    erin    LOW       BILLING   03-01 13:00
+  T-006    frank   MEDIUM    TECHNICAL 03-01 14:00
+  T-007    alice   HIGH      BILLING   03-01 15:00
+  T-008    bob     CRITICAL  TECHNICAL 03-01 16:00
+  T-009    carol   LOW       DELIVERY  03-01 17:00
+  T-010    david   MEDIUM    BILLING   03-01 18:00
+  T-011    erin    HIGH      TECHNICAL 03-01 19:00
+  T-012    frank   CRITICAL  BILLING   03-01 20:00
+  T-013    alice   LOW       TECHNICAL 03-01 21:00
+  T-014    bob     MEDIUM    DELIVERY  03-01 22:00
+  T-015    carol   HIGH      BILLING   03-01 23:00
+  T-016    david   CRITICAL  TECHNICAL 03-02 00:00
+  T-017    erin    LOW       BILLING   03-02 01:00
+  T-018    frank   MEDIUM    TECHNICAL 03-02 02:00
+  T-019    alice   HIGH      DELIVERY  03-02 03:00
+  T-020    bob     CRITICAL  BILLING   03-02 04:00
+  T-021    carol   LOW       TECHNICAL 03-02 05:00
+  T-022    david   MEDIUM    BILLING   03-02 06:00
+  T-023    erin    HIGH      TECHNICAL 03-02 07:00
+  T-024    frank   CRITICAL  DELIVERY  03-02 08:00
+  T-025    alice   LOW       BILLING   03-02 09:00
+  T-026    bob     MEDIUM    TECHNICAL 03-02 10:00
+  T-DUP-1  david   CRITICAL  DELIVERY  03-02 12:00
+  T-DUP-2  bob     CRITICAL  TECHNICAL 03-02 16:00
+  T-DUP-3  alice   LOW       TECHNICAL 03-02 21:00
+  T-DUP-4  carol   LOW       TECHNICAL 03-03 05:00
+
+Step 1 - de-duplicate (same user + summary, keep earliest):
+  raw=30, unique=26, duplicates removed=4
+
+Step 2 - sort by priority desc, then creation time, then ticket number:
+  NUMBER   USER    PRIORITY  CATEGORY  CREATED     SUMMARY
+  ----------------------------------------------------------------------
+  T-004    david   CRITICAL  DELIVERY  03-01 12:00 Slow checkout
+  T-008    bob     CRITICAL  TECHNICAL 03-01 16:00 App crash
+  T-012    frank   CRITICAL  BILLING   03-01 20:00 Refund pending
+  T-016    david   CRITICAL  TECHNICAL 03-02 00:00 Login fails
+  T-020    bob     CRITICAL  BILLING   03-02 04:00 Wrong invoice
+  T-024    frank   CRITICAL  DELIVERY  03-02 08:00 Slow checkout
+  T-003    carol   HIGH      TECHNICAL 03-01 11:00 App crash
+  T-007    alice   HIGH      BILLING   03-01 15:00 Refund pending
+  T-011    erin    HIGH      TECHNICAL 03-01 19:00 Login fails
+  T-015    carol   HIGH      BILLING   03-01 23:00 Wrong invoice
+  T-019    alice   HIGH      DELIVERY  03-02 03:00 Slow checkout
+  T-023    erin    HIGH      TECHNICAL 03-02 07:00 App crash
+  T-002    bob     MEDIUM    BILLING   03-01 10:00 Refund pending
+  T-006    frank   MEDIUM    TECHNICAL 03-01 14:00 Login fails
+  T-010    david   MEDIUM    BILLING   03-01 18:00 Wrong invoice
+  T-014    bob     MEDIUM    DELIVERY  03-01 22:00 Slow checkout
+  T-018    frank   MEDIUM    TECHNICAL 03-02 02:00 App crash
+  T-022    david   MEDIUM    BILLING   03-02 06:00 Refund pending
+  T-026    bob     MEDIUM    TECHNICAL 03-02 10:00 Login fails
+  T-001    alice   LOW       TECHNICAL 03-01 09:00 Login fails
+  T-005    erin    LOW       BILLING   03-01 13:00 Wrong invoice
+  T-009    carol   LOW       DELIVERY  03-01 17:00 Slow checkout
+  T-013    alice   LOW       TECHNICAL 03-01 21:00 App crash
+  T-017    erin    LOW       BILLING   03-02 01:00 Refund pending
+  T-021    carol   LOW       TECHNICAL 03-02 05:00 Login fails
+  T-025    alice   LOW       BILLING   03-02 09:00 Wrong invoice
+
+Step 3 - PriorityQueue serves highest priority first (ties earlier, then number):
+   1. T-004    david   CRITICAL  Slow checkout
+   2. T-008    bob     CRITICAL  App crash
+   3. T-012    frank   CRITICAL  Refund pending
+   4. T-016    david   CRITICAL  Login fails
+   5. T-020    bob     CRITICAL  Wrong invoice
+   6. T-024    frank   CRITICAL  Slow checkout
+   7. T-003    carol   HIGH      App crash
+   8. T-007    alice   HIGH      Refund pending
+   9. T-011    erin    HIGH      Login fails
+  10. T-015    carol   HIGH      Wrong invoice
+
+Step 4 - reports per category (HashMap) and per user (TreeMap):
+  HashMap (category) - no defined iteration order:
+    BILLING    10
+    DELIVERY   5
+    TECHNICAL  11
+  TreeMap (user) - sorted by natural key order:
+    alice   5
+    bob     5
+    carol   4
+    david   4
+    erin    4
+    frank   4
+
+Step 5 - Iterator removes resolved tickets safely:
+  removed 7 resolved tickets, 19 remain
+
+  Why for-each remove throws ConcurrentModificationException:
+  caught ConcurrentModificationException - for-each is backed by an Iterator
+  that only allows structural changes through iterator.remove().

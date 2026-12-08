@@ -44,11 +44,39 @@ TraningTasks/
 │   ├── Set1_RetailPriceAudit/  (triggers.sql, test_evidence.sql, pitfalls_note.md, ...)
 │   ├── Set2_BankBalanceGuard/  (triggers.sql, test_evidence.sql, limitations_note.md, ...)
 │   └── Set3_HospitalBedCapacity/ (triggers.sql, test_evidence.sql, justification_note.md, ...)
-└── Day11/  # Java JDK 25 LTS - introduction & control statements
-    ├── README.md
-    ├── Set1_LoanEligibility/   (src/day11/set1/loan/, output/console_output.txt, notes/Test_Cases.md)
-    ├── Set2_UtilityBilling/    (src/day11/set2/billing/, output/console_output.txt, notes/Boundary_Tests.md)
-    └── Set3_InsurancePremiums/ (src/day11/set3/insurance/, output/console_output.txt, notes/Memory_Model.md)
+├── Day11/  # Java JDK 25 LTS - introduction & control statements
+│   ├── README.md
+│   ├── Set1_LoanEligibility/   (src/day11/set1/loan/, output/console_output.txt, notes/Test_Cases.md)
+│   ├── Set2_UtilityBilling/    (src/day11/set2/billing/, output/console_output.txt, notes/Boundary_Tests.md)
+│   └── Set3_InsurancePremiums/ (src/day11/set3/insurance/, output/console_output.txt, notes/Memory_Model.md)
+├── Day12/  # Arrays, enums & OOP (packages day12.setN.<domain>)
+│   ├── Set1_InsurancePolicy/   (src/day12/set1/policy/, output/, notes/)
+│   ├── Set2_VehicleRental/     (src/day12/set2/rental/, output/, notes/)
+│   └── Set3_HospitalBilling/   (src/day12/set3/hospital/, output/, notes/)
+├── Day13/  # Interfaces, static/final, String API & Object class
+│   ├── Set1_CustomerDedup/     (src/day13/set1/customer/, output/, notes/)
+│   ├── Set2_InvoiceFormatter/  (src/day13/set2/invoice/, output/, notes/)
+│   └── Set3_AttendanceReport/  (src/day13/set3/attendance/, output/, notes/)
+├── Day14/  # Collections framework & generics
+│   ├── Set1_SupportTicketQueue/ (src/day14/set1/ticket/, output/, notes/)
+│   ├── Set2_RetailInventory/   (src/day14/set2/inventory/, output/, notes/)
+│   └── Set3_CourseWaitlist/    (src/day14/set3/waitlist/, output/, notes/)
+├── Day15/  # Java 8 features: lambdas, Optional, java.time
+│   ├── Set1_OrderValidation/   (src/day15/set1/order/, output/, notes/)
+│   ├── Set2_FeeDiscount/       (src/day15/set2/fee/, output/, notes/)
+│   └── Set3_InvoiceDueDate/    (src/day15/set3/duedate/, output/, notes/)
+├── Day16/  # Exceptions, file I/O & streams
+│   ├── Set1_PaymentIngestion/  (src/day16/set1/payment/, data/, output/, notes/)
+│   ├── Set2_LogAnalytics/      (src/day16/set2/log/, data/, output/, notes/)
+│   └── Set3_SalesAnalytics/    (src/day16/set3/sales/, data/, output/, notes/)
+├── Day17/  # Threads, virtual threads & JDBC (Maven + H2, MySQL scripts)
+│   ├── Set1_OrderPersistence/  (pom.xml, src/day17/set1/order/, sql/, output/, notes/)
+│   ├── Set2_BankTransfer/      (pom.xml, src/day17/set2/bank/, sql/, output/, notes/)
+│   └── Set3_LearnerProgress/   (pom.xml, src/day17/set3/learner/, sql/, output/, notes/)
+└── Day18/  # Testing & TDD (JUnit 5, Mockito, JaCoCo)
+    ├── Set1_LoanRuleTests/     (pom.xml, src/day18/set1/loan/, output/, notes/)
+    ├── Set2_BookingMockito/    (pom.xml, src/day18/set2/booking/, output/, notes/)
+    └── Set3_DiscountDefect/    (pom.xml, src/day18/set3/discount/, output/, notes/)
 ```
 
 
@@ -67,6 +95,13 @@ TraningTasks/
 | Day 9 | Views, procedures, functions & cursors | RetailFulfilment, InsurancePremium, TelecomFollowup | `views.sql`, `procedures.sql`, `cursor.sql`, handler/`SIGNAL` demos, cursor vs set-based notes |
 | Day 10 | Triggers | RetailPriceAudit, BankBalanceGuard, HospitalBedCapacity | `triggers.sql`, `test_evidence.sql`, row-level/multi-row evidence, pitfalls & JDBC notes |
 | Day 11 | Java JDK 25 LTS basics | LoanEligibility, UtilityBilling, InsurancePremiums | Package structure, records/sealed types, pattern switch, loops, `output/console_output.txt`, notes |
+| Day 12 | Arrays, enums & OOP | InsurancePolicy, VehicleRental, HospitalBilling | Abstract classes, interfaces, polymorphism, composition, 2D/jagged arrays, class diagram |
+| Day 13 | Interfaces, String API & Object class | CustomerDedup, InvoiceFormatter, AttendanceReport | `equals`/`hashCode`/`toString`, records, text blocks, `StringBuilder` vs `StringBuffer` timing, `static`/`final` |
+| Day 14 | Collections & generics | SupportTicketQueue, RetailInventory, CourseWaitlist | List/Set/Map/Queue choices, `Comparable`/`Comparator`, iterators, bounded `Repository<T>` |
+| Day 15 | Java 8 features | OrderValidation, FeeDiscount, InvoiceDueDate | Lambdas, functional interfaces, method references, `Optional`, `java.time` |
+| Day 16 | Exceptions, I/O & streams | PaymentIngestion, LogAnalytics, SalesAnalytics | Custom exceptions, try-with-resources, stream pipelines, collectors, parallel streams |
+| Day 17 | Threads, virtual threads & JDBC | OrderPersistence, BankTransfer, LearnerProgress | `synchronized`/atomics, virtual threads, prepared/callable statements, transactions (Maven + H2) |
+| Day 18 | Testing & TDD | LoanRuleTests, BookingMockito, DiscountDefect | JUnit 5, parameterised tests, Mockito, JaCoCo coverage, reproduce-and-fix a defect |
 
 
 ## Day details
@@ -129,12 +164,48 @@ TraningTasks/
 - `for`, enhanced `for`, `do-while`, `continue`, `break` and labelled `break`
 - Operator precedence, primitive casting, stack/heap and garbage-collection explanation
 
+### Day 12 - Arrays, Enums and Object-Oriented Programming
+- Enums with behaviour; abstract classes and concrete subclasses; runtime polymorphism over a `Policy[]`
+- Encapsulation with validated fields; interfaces vs abstract classes; composition (`HAS-A`); open/closed extension
+- Rectangular and jagged 2D arrays with per-region/per-branch totals
+
+### Day 13 - Interfaces, `static`/`final`, String API and `Object`
+- `equals`/`hashCode`/`toString` contract, deduplication with `HashSet`, records vs handwritten value objects
+- String constant pool, immutability, `StringBuilder` vs `StringBuffer` timing, `format`/text blocks/column alignment
+- Interfaces with `default`/`static` methods, marker vs functional interfaces, `static` initialisers and `final`
+
+### Day 14 - Collections Framework and Generics
+- `List`/`Set`/`Map`/`Queue` implementation choices; `LinkedHashSet` de-duplication; `PriorityQueue` work queue
+- `Comparable` and `Comparator.comparing(...).thenComparing(...)`; `HashMap` vs `TreeMap` ordering
+- Safe `Iterator` removal vs `ConcurrentModificationException`; wrapper classes; bounded generic `Repository<T>`
+
+### Day 15 - Java 8 Features
+- Lambda expressions, `Predicate` composition, custom functional interfaces, method references
+- `Optional` handling and common misuse; `andThen`/`compose`
+- `java.time` (`LocalDate`, `Period`, `ChronoUnit`), zones, working-day maths and formatters
+
+### Day 16 - Exceptions, File I/O and Streams
+- Checked/unchecked exceptions, custom exception hierarchies, try-with-resources, audit logging
+- Stream pipelines with `filter`/`map`/`collect`, `groupingBy`/`partitioningBy` and custom `Collector`
+- Parallel streams and safe collection; `Collectors.teeing`
+
+### Day 17 - Threads, Virtual Threads and JDBC (Maven + H2)
+- Race conditions, `synchronized`/`AtomicLong`, platform pool vs virtual threads; executor results
+- JDBC `Connection`/`PreparedStatement`/`CallableStatement`, transactions, commit/rollback and lock timeouts
+- SQL-injection demo (statement vs prepared), views, stored procedures; MySQL scripts shipped, run on embedded H2
+
+### Day 18 - Testing and Test-Driven Quality (JUnit 5, Mockito, JaCoCo)
+- JUnit 5 assertions, `assertAll`, `assertThrows`, parameterised tests, `@Disabled`, lifecycle hooks
+- Mockito `@Mock`/`@InjectMocks`, stubbing success/failure, `verify`/`never`/`ArgumentCaptor`, Optional/stream tests
+- Reproduce a defect with a failing test, fix it, and reason about automated vs manual/exploratory testing
+
 ## Prerequisites
 
 
 - **Java (Day 1, 2, 4):** JDK 17+
-- **Java (Day 11):** JDK 25 LTS (verified with Temurin 25.0.5)
-- **Database (Day 5-10):** MySQL 8.4+
+- **Java (Day 11-18):** JDK 25 LTS (verified with Temurin 25.0.5; Day 18 targets Java 21+)
+- **Maven (Day 17-18):** Apache Maven 3.10+ (Day 12-16 build with `javac`)
+- **Database:** MySQL 8.4+ for Day 5-10; Day 17/18 ship MySQL scripts but run on embedded H2 2.2.224
 
 
 ## Run Java tasks
@@ -146,13 +217,30 @@ javac -d "$set\out" (Get-ChildItem "$set\src\*.java" | ForEach-Object { $_.FullN
 java -cp "$set\out" Task1_Search
 ```
 
-Day 11 uses packages:
+Day 11-16 use packages (`dayNN.setN.<domain>`) with the same `javac` pattern:
 
 ```powershell
-$set = "Day11\Set1_LoanEligibility"
+$set = "Day15\Set1_OrderValidation"
 New-Item -ItemType Directory -Force -Path "$set\out" | Out-Null
 javac -d "$set\out" (Get-ChildItem "$set\src" -Recurse -Filter *.java | ForEach-Object { $_.FullName })
-java -cp "$set\out" day11.set1.loan.LoanEligibilityApp
+java -cp "$set\out" day15.set1.order.OrderValidationApp "$set"
+```
+
+Day 17-18 are Maven projects; build/test from the set's `pom.xml`:
+
+```powershell
+$set = "Day18\Set1_LoanRuleTests"
+mvn -f "$set\pom.xml" clean verify
+# HTML coverage: $set\target\site\jacoco\index.html
+```
+
+Day 17 JDBC mains run on embedded H2 (bundled by Maven):
+
+```powershell
+$set = "Day17\Set1_OrderPersistence"
+$h2 = "$env:USERPROFILE\.m2\repository\com\h2database\h2\2.2.224\h2-2.2.224.jar"
+mvn -q -f "$set\pom.xml" clean compile
+java -cp "$set\target\classes;$h2" day17.set1.order.OrderServiceApp "$set"
 ```
 
 

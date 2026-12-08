@@ -1,0 +1,22 @@
+Day 18 Set 2 - JaCoCo coverage summary
+======================================
+
+Build: mvn clean verify (JaCoCo 0.8.16)
+Tests: 22 run, 0 failures, 0 errors, 0 skipped
+
+Per class (lines covered / total):
+  BookingService            26 / 26   100%  (10/10 branches)
+  Booking                    1 / 1    100%
+  BookingException           4 / 4    100%
+  PersistenceException       2 / 2    100%
+  PaymentGatewayException    2 / 2    100%
+
+Interfaces BookingDao and PaymentGateway have no executable code.
+Package day18.set2.booking: 100% line coverage, 100% branch coverage.
+Coverage gate (PACKAGE LINE >= 0.85): PASSED.
+
+Full HTML report: target/site/jacoco/index.html
+Machine-readable: output/coverage.csv
+
+Note: the service is covered through mocks only; database and payment provider
+behaviour still needs integration/contract tests.

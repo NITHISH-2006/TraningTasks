@@ -1,0 +1,29 @@
+Day 18 Set 1 - JaCoCo coverage summary
+======================================
+
+Build: mvn clean verify (JaCoCo 0.8.16)
+Tests: 23 run, 0 failures, 0 errors, 1 skipped (@Disabled manual review)
+
+Per class (lines covered / total):
+  LoanAssessor            44 / 44   100%
+  CreditBand              7 / 7     100%
+  CreditBand.Excellent    1 / 1     100%
+  CreditBand.Good         1 / 1     100%
+  CreditBand.Fair         1 / 1     100%
+  CreditBand.Poor         1 / 1     100%
+  Applicant               1 / 1     100%
+  LoanDecision            1 / 1     100%
+  LoanAssessor.LoanTerms  1 / 1     100%
+
+Package day18.set1.loan: 100% line coverage, 100% instruction coverage,
+42/42 branches covered. Coverage gate (PACKAGE LINE >= 0.90): PASSED.
+
+Full HTML report: target/site/jacoco/index.html
+Machine-readable: output/coverage.csv
+
+What coverage does NOT prove
+----------------------------
+- It shows code was executed, not that assertions check the right value.
+- It cannot confirm the rules match the real credit policy (only the tests do).
+- Untested inputs and external concerns (concurrency, DB, bureau feed) stay hidden.
+- 100% coverage with a wrong expected value still lets a real bug pass.

@@ -1,0 +1,20 @@
+Day 18 Set 3 - JaCoCo coverage summary
+======================================
+
+Build: mvn clean verify (JaCoCo 0.8.16)
+Tests: 11 run, 0 failures, 0 errors, 0 skipped
+  DiscountServiceTest          9 tests (incl. 7-row parameterised matrix)
+  DiscountServiceLifecycleTest 2 tests (@BeforeAll/@AfterAll resource)
+
+DiscountService:
+  instructions 100 / 100   100%
+  branches      16 / 16    100%
+  lines         24 / 24    100%
+  methods        6 / 6     100%
+
+Coverage gate (PACKAGE LINE >= 0.85): PASSED.
+Full HTML report: target/site/jacoco/index.html
+Machine-readable: output/coverage.csv
+
+Before the fix the same suite reported 3 failures (coupon+loyalty = 800.00
+instead of 850.00) - see output/before_fix.txt.

@@ -1,0 +1,64 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< com.hexaware.day18:set3-discount-defect >---------------
+[INFO] Building set3-discount-defect 1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] Loaded 24799 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ set3-discount-defect ---
+[INFO] Deleting D:\Documents\hexaware\Java-Segue\Solutions\Day18\Set3_DiscountDefect\target
+[INFO] 
+[INFO] --- jacoco:0.8.16:prepare-agent (default) @ set3-discount-defect ---
+[INFO] argLine set to -javaagent:C:\\Users\\NITHISH\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.16\\org.jacoco.agent-0.8.16-runtime.jar=destfile=D:\\Documents\\hexaware\\Java-Segue\\Solutions\\Day18\\Set3_DiscountDefect\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ set3-discount-defect ---
+[INFO] skip non existing resourceDirectory D:\Documents\hexaware\Java-Segue\Solutions\Day18\Set3_DiscountDefect\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ set3-discount-defect ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug release 21] to target\classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ set3-discount-defect ---
+[INFO] skip non existing resourceDirectory D:\Documents\hexaware\Java-Segue\Solutions\Day18\Set3_DiscountDefect\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ set3-discount-defect ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug release 21] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.2.5:test (default-test) @ set3-discount-defect ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running day18.set3.discount.DiscountServiceLifecycleTest
+[BeforeAll] loading expensive rate table once ...
+[AfterAll] releasing rate table once ...
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.193 s -- in day18.set3.discount.DiscountServiceLifecycleTest
+[INFO] Running day18.set3.discount.DiscountServiceTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.222 s -- in day18.set3.discount.DiscountServiceTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ set3-discount-defect ---
+[INFO] Building jar: D:\Documents\hexaware\Java-Segue\Solutions\Day18\Set3_DiscountDefect\target\set3-discount-defect-1.0.jar
+[INFO] 
+[INFO] --- jacoco:0.8.16:report (report) @ set3-discount-defect ---
+[INFO] Loading execution data file D:\Documents\hexaware\Java-Segue\Solutions\Day18\Set3_DiscountDefect\target\jacoco.exec
+[INFO] Analyzed bundle 'set3-discount-defect' with 1 classes
+[INFO] 
+[INFO] --- jacoco:0.8.16:check (check) @ set3-discount-defect ---
+[INFO] Loading execution data file D:\Documents\hexaware\Java-Segue\Solutions\Day18\Set3_DiscountDefect\target\jacoco.exec
+[INFO] Analyzed bundle 'set3-discount-defect' with 1 classes
+[INFO] All coverage checks have been met.
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.166 s
+[INFO] Finished at: 2026-12-08T09:54:46+05:30
+[INFO] ------------------------------------------------------------------------

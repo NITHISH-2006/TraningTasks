@@ -1,0 +1,31 @@
+﻿DAY 12 SET 1 - INSURANCE POLICY HIERARCHY
+Runtime polymorphism: one loop, many premium formulas
+POLICY    STATUS    PRODUCT     HOLDER                  PREMIUM
+----------------------------------------------------------------
+POL-1001  ACTIVE    Motor       Asha Menon              7140.00
+POL-1002  ACTIVE    Motor       Rahul Verma             5449.10
+POL-1003  ACTIVE    Health      Neha Gupta             14875.00
+POL-1004  DRAFT     Health      Vikram Rao              8750.00
+POL-1005  ACTIVE    Travel      Sara Khan              13500.00
+POL-1006  LAPSED    Travel      Imran Ali               6400.00
+POL-1007  ACTIVE    Home        Priya Nair             11700.00
+POL-1008  CANCELLED Home        Deepak Joshi            5670.00
+Portfolio total                                          73484.10
+
+Monthly premium collection by region (2D array, months Jan-Jun)
+REGION        TOTAL
+North      80300.00
+South      62800.00
+East       92650.00
+West       48850.00
+ALL       284600.00
+
+Branch collection (jagged array: branches differ per region)
+North    3 branches ->   10100.00
+South    2 branches ->    9800.00
+East     4 branches ->   11500.00
+West     1 branches ->    6000.00
+ALL        37400.00
+
+OCP: HomePolicy was added as a new subclass; no existing class changed.
+The single loop over Policy[] needed no edit to price Home policies.
